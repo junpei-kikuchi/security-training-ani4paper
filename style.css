@@ -223,90 +223,33 @@ kbd{
 }
 
 
-/* === Mobile tuning for GitHub Pages (A4 training) === */
-@media (max-width: 520px){
-  .page{
-    padding: 14px 10px;
-  }
-
-  .watermark{
-    position: static;
-    margin: 0 0 10px;
-    border-radius: 14px;
-    text-align: center;
-    box-shadow: 0 10px 22px rgba(0,0,0,0.16);
-  }
-
-  .laptop{
-    width: 100%;
-  }
-  .base, .trackpad{
-    display: none;
-  }
-
-  .bezel{
-    padding: 10px;
-    border-radius: 14px;
-  }
-  .screen{
-    padding: 22px 14px 16px;
-    border-radius: 10px;
-  }
-
-  .headline{
-    margin-bottom: 12px;
-    font-size: clamp(20px, 6vw, 32px);
-    letter-spacing: 0.4px;
-  }
-
-  .progressWrap{
-    height: 14px;
-    margin-bottom: 12px;
-  }
-
-  .timer{
-    font-size: clamp(34px, 11vw, 58px);
-    margin-bottom: 12px;
-    letter-spacing: 1px;
-  }
-
-  .card{
-    width: 100%;
-    grid-template-columns: 1fr;
-    gap: 8px;
-    padding: 14px 14px;
-    border-radius: 14px;
-  }
-  .cardRight{
-    display: none;
-  }
-
-  .q{
-    font-size: 15px;
-    margin: 6px 0 4px;
-  }
-  .a{
-    font-size: 13px;
-    margin-bottom: 10px;
-  }
-
-  .hint{
-    margin-top: 10px;
-    font-size: 12px;
-  }
-
-  .hintDesktop{
-    display: none;
-  }
-  .hintMobile{
-    display: inline;
-  }
-
-  .footerNote{
-    font-size: 12px;
-    padding: 0 6px;
-  }
+/* === Skull background theme === */
+.screen::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%23000' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M70 20c-22 0-40 18-40 40 0 16 9 30 22 37v15c0 7 6 13 13 13h10c7 0 13-6 13-13v-15c13-7 22-21 22-37 0-22-18-40-40-40z'/%3E%3Ccircle cx='54' cy='61' r='7'/%3E%3Ccircle cx='86' cy='61' r='7'/%3E%3Cpath d='M70 74l-6 10h12z'/%3E%3Cpath d='M55 103h30'/%3E%3Cpath d='M60 118v-10'/%3E%3Cpath d='M70 118v-10'/%3E%3Cpath d='M80 118v-10'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 140px 140px;
+  opacity: 0.08;
+  mix-blend-mode: multiply;
+  pointer-events:none;
 }
+.screen{ position: relative; }
 
-/* hintMobile is hidden by default */
-.hintMobile{ display: none; }
+
+/* === Typography tweaks for Ani4Paper message === */
+.cardTitle{
+  font-weight: 800;
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+.bodyText{
+  font-size: 16px;
+  line-height: 1.7;
+  color: #111;
+}
+@media (max-width: 520px){
+  .cardTitle{ font-size: 18px; }
+  .bodyText{ font-size: 14px; }
+}
